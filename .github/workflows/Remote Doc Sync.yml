@@ -3,6 +3,7 @@ name: Sync Remote Docs
 on:
   push:
     branches:
+      - docs
       - main
 
 jobs:
@@ -25,28 +26,35 @@ jobs:
           ref: main
           path: main
 
+      - uses: actions/checkout@v5
+        with:
+          ref: upm
+          path: upm
+
       - name: Assemble files
         run: |
           declare -A files=(
-          ["README.md"]="https://raw.githubusercontent.com/ncalc/ncalc/refs/heads/master/README.md"
-          ["CONTRIBUTING.md"]="https://raw.githubusercontent.com/ncalc/ncalc/refs/heads/master/CONTRIBUTING.md"
-          ["LICENSE.txt"]="https://raw.githubusercontent.com/ncalc/ncalc/refs/heads/master/LICENSE.txt"
-          ["SECURITY.md"]="https://raw.githubusercontent.com/ncalc/ncalc/refs/heads/master/SECURITY.md"
-          ["CODE_OF_CONDUCT.md"]="https://raw.githubusercontent.com/ncalc/ncalc/refs/heads/master/CODE_OF_CONDUCT.md"
-          ["AGENTS.md"]="https://raw.githubusercontent.com/ncalc/ncalc/refs/heads/master/AGENTS.md"
-          ["CHANGELOG.md"]="https://raw.githubusercontent.com/ncalc/ncalc/refs/heads/master/CHANGELOG.md"
+            ["README.md"]="https://raw.githubusercontent.com/ncalc/ncalc/refs/heads/master/README.md"
+            ["CONTRIBUTING.md"]="https://raw.githubusercontent.com/ncalc/ncalc/refs/heads/master/CONTRIBUTING.md"
+            ["LICENSE"]="https://raw.githubusercontent.com/ncalc/ncalc/refs/heads/master/LICENSE"
+            ["SECURITY.md"]="https://raw.githubusercontent.com/ncalc/ncalc/refs/heads/master/SECURITY.md"
+            ["CODE_OF_CONDUCT.md"]="https://raw.githubusercontent.com/ncalc/ncalc/refs/heads/master/CODE_OF_CONDUCT.md"
+            ["AGENTS.md"]="https://raw.githubusercontent.com/ncalc/ncalc/refs/heads/master/AGENTS.md"
+            ["CHANGELOG.md"]="https://raw.githubusercontent.com/ncalc/ncalc/refs/heads/master/CHANGELOG.md"
           )
 
+          mkdir -p /tmp/assembled
           for local in "${!files[@]}"; do
             remote="${files[$local]}"
             {
+              [ -f "docs/$local" ] && { cat "docs/$local"; echo ""; }
               curl -sf "$remote" || true
-              [ -f "docs/$local" ] && { echo ""; cat "docs/$local"; }
-            } > "main/$local"
+            } > "/tmp/assembled/$local"
           done
 
       - name: Commit to main
         run: |
+          cp /tmp/assembled/* main/
           cd main
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -56,11 +64,10 @@ jobs:
 
       - name: Commit to upm
         run: |
-          cd main
+          cp /tmp/assembled/* upm/
+          cd upm
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git checkout -b upm --track origin/upm
           git add .
           git diff --staged --quiet || git commit -m "Sync remote docs"
           git push origin HEAD:upm
-          

@@ -1,3 +1,11 @@
+> [!NOTE]
+> This repository is made to automatically convert 'NCalc' into a compatible Unity Package download.
+>
+>Basic documentation should be linked from the NCalc repository. I have zero affiliation with them, so please support them via the provided documentation in README.md.
+
+
+
+
 # Security Policy
 
 ## Supported Versions
@@ -29,11 +37,3 @@ After receiving a report, we will acknowledge receipt as soon as reasonably poss
 Valid vulnerabilities will be addressed in a future release. We kindly ask that you do not publicly disclose security vulnerabilities until a fix has been released and users have had a reasonable opportunity to update.
 
 Reports determined not to be security vulnerabilities, duplicate reports, or issues that cannot be reproduced may be closed without further action.
-
-> [!NOTE]
-> This repository is made to automatically convert 'NCalc' into a compatible Unity Package download.
->
->Basic documentation should be linked from the NCalc repository. I have zero affiliation with them, so please support them via the provided documentation in README.md.
-
-
-

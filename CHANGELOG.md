@@ -1,3 +1,13 @@
+> [!NOTE]
+> This repository is made to automatically convert 'NCalc' into a compatible Unity Package download.
+>
+>Basic documentation should be linked from the NCalc repository. I have zero affiliation with them, so please support them via the provided documentation in README.md.
+
+
+
+
+
+
 # 7.7.0
 
 ## What's Changed
@@ -549,13 +559,3 @@ While these changes in themselves wouldn't introduce compatibility issues with p
 # 2.0
 
 Initial public release of the .NET Core version.
-
-> [!NOTE]
-> This repository is made to automatically convert 'NCalc' into a compatible Unity Package download.
->
->Basic documentation should be linked from the NCalc repository. I have zero affiliation with them, so please support them via the provided documentation in README.md.
-
-
-
-
-
