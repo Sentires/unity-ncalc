@@ -47,8 +47,8 @@ jobs:
           for local in "${!files[@]}"; do
             remote="${files[$local]}"
             {
+              [ -f "docs/$local" ] && { cat "docs/$local"; echo ""; }
               curl -sf "$remote" || true
-              [ -f "docs/$local" ] && { echo ""; cat "docs/$local"; }
             } > "/tmp/assembled/$local"
           done
 
