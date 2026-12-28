@@ -1,10 +1,9 @@
-name: Remote Doc Sync
+name: Sync Remote Docs
 
 on:
   push:
     branches:
       - main
-      - upm
 
 jobs:
   sync:
@@ -12,14 +11,26 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v5
+      - name: Skip self-trigger
+        if: github.actor == 'github-actions[bot]'
+        run: exit 0
 
-      - name: Prepend remote content
+      - uses: actions/checkout@v5
+        with:
+          ref: docs
+          path: docs
+
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          path: main
+
+      - name: Assemble files
         run: |
           declare -A files=(
           ["README.md"]="https://raw.githubusercontent.com/ncalc/ncalc/refs/heads/master/README.md"
           ["CONTRIBUTING.md"]="https://raw.githubusercontent.com/ncalc/ncalc/refs/heads/master/CONTRIBUTING.md"
-          ["LICENSE"]="https://raw.githubusercontent.com/ncalc/ncalc/refs/heads/master/LICENSE"
+          ["LICENSE.txt"]="https://raw.githubusercontent.com/ncalc/ncalc/refs/heads/master/LICENSE.txt"
           ["SECURITY.md"]="https://raw.githubusercontent.com/ncalc/ncalc/refs/heads/master/SECURITY.md"
           ["CODE_OF_CONDUCT.md"]="https://raw.githubusercontent.com/ncalc/ncalc/refs/heads/master/CODE_OF_CONDUCT.md"
           ["AGENTS.md"]="https://raw.githubusercontent.com/ncalc/ncalc/refs/heads/master/AGENTS.md"
@@ -28,13 +39,17 @@ jobs:
 
           for local in "${!files[@]}"; do
             remote="${files[$local]}"
-            tmp="${local}.local"
-            mv "$local" "$tmp"
             {
-              curl -sf "$remote"
-              echo ""
-              cat "$tmp"
-            } > "$local"
-            rm "$tmp"
+              curl -sf "$remote" || true
+              [ -f "docs/$local" ] && { echo ""; cat "docs/$local"; }
+            } > "main/$local"
           done
 
+      - name: Commit to main
+        run: |
+          cd main
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add .
+          git diff --staged --quiet || git commit -m "Sync remote docs"
+          git push origin HEAD:main HEAD:upm
