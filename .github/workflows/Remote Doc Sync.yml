@@ -16,17 +16,17 @@ jobs:
         if: github.actor == 'github-actions[bot]'
         run: exit 0
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: docs
           path: docs
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
           path: main
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: upm
           path: upm
