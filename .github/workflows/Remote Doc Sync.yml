@@ -60,8 +60,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git checkout -b upm --track origin/upm
-          # Copy the assembled files over
-          cp main/README.md main/CONTRIBUTING.md main/LICENSE.txt main/SECURITY.md main/CODE_OF_CONDUCT.md main/AGENTS.md main/CHANGELOG.md .
           git add .
           git diff --staged --quiet || git commit -m "Sync remote docs"
           git push origin HEAD:upm
+          
