@@ -1,0 +1,17 @@
+{
+  "name": "com.sentires.uncalc",
+  "version": "1.0.0",
+  "displayName": "Unity NCalc",
+  "description": "This simply wraps NCalc's dll, alongside the MemoryCache and Lambda plugins",
+  "unity": "6000.7",
+  "unityRelease": "",
+  "documentationUrl": "https://example.com/",
+ "keywords": [
+    "ncalc"
+  ],
+  "author": {
+    "name": "Unity",
+    "email": "unity@example.com",
+    "url": "https://www.unity3d.com"
+  }
+}
