@@ -1,3 +1,11 @@
+> [!NOTE]
+> This repository is made to automatically convert 'NCalc' into a compatible Unity Package download.
+>
+>Basic documentation should be linked from the NCalc repository. I have zero affiliation with them, so please support them via the provided documentation in README.md.
+
+
+
+
 # Contributing to NCalc
 
 Your contribution to NCalc is more than welcome! Here are some suggestions on how you can help us!
@@ -20,11 +28,3 @@ Found any bugs? Open an issue for us to analyze or develop your fix, it will be 
 ## LLM Disclosure
 
 We know LLMs are part of our everyday work, and that's perfectly fine. We just ask that you be transparent and disclose their use when applicable. Please just don't ask Claude or your favorite LLM to create a PR, think and try explain yourself what you need to achieve.
-
-> [!NOTE]
-> This repository is made to automatically convert 'NCalc' into a compatible Unity Package download.
->
->Basic documentation should be linked from the NCalc repository. I have zero affiliation with them, so please support them via the provided documentation in README.md.
-
-
-

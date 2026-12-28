@@ -1,3 +1,13 @@
+> [!NOTE]
+> This repository is made to automatically convert 'NCalc' into a compatible Unity Package download.
+>
+>Basic documentation should be linked from the NCalc repository. I have zero affiliation with them, so please support them via the provided documentation in README.md.
+
+
+
+
+
+
 # Contributor Covenant Code of Conduct
 
 ## Our Pledge
@@ -126,13 +136,3 @@ enforcement ladder](https://github.com/mozilla/diversity).
 For answers to common questions about this code of conduct, see the FAQ at
 https://www.contributor-covenant.org/faq. Translations are available at
 https://www.contributor-covenant.org/translations.
-
-> [!NOTE]
-> This repository is made to automatically convert 'NCalc' into a compatible Unity Package download.
->
->Basic documentation should be linked from the NCalc repository. I have zero affiliation with them, so please support them via the provided documentation in README.md.
-
-
-
-
-

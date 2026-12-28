@@ -1,3 +1,12 @@
+> [!NOTE]
+> This repository is made to automatically convert 'NCalc' into a compatible Unity Package download.
+>
+>Basic documentation should be linked from the NCalc repository. I have zero affiliation with them, so please support them via the provided documentation in README.md.
+
+
+
+
+
 # NCalc
 
 [![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/ncalc/ncalc/build-test.yml)](https://github.com/ncalc/ncalc/actions/workflows/build-test.yml)
@@ -122,12 +131,3 @@ Using NCalc? Create a PR and add your project here!
 
 NCalc uses [Nerdbank.GitVersioning](https://github.com/dotnet/Nerdbank.GitVersioning). Each library build can be traced
 back to the original git commit. Read more in the [release documentation](https://ncalc.github.io/ncalc/articles/project/new_release.html).
-
-> [!NOTE]
-> This repository is made to automatically convert 'NCalc' into a compatible Unity Package download.
->
->Basic documentation should be linked from the NCalc repository. I have zero affiliation with them, so please support them via the provided documentation in README.md.
-
-
-
-

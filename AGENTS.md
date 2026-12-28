@@ -1,3 +1,11 @@
+> [!NOTE]
+> This repository is made to automatically convert 'NCalc' into a compatible Unity Package download.
+>
+>Basic documentation should be linked from the NCalc repository. I have zero affiliation with them, so please support them via the provided documentation in README.md.
+
+
+
+
 # Repository Guidelines
 
 ## Project Structure & Module Organization
@@ -29,11 +37,3 @@ Do not use the usual VSTest-style `--filter` option with this test project; it i
 ## Commit & Pull Request Guidelines
 
 Recent commits use concise imperative summaries, often with a scope or category, for example `Refactor: Split parser and domain into dedicated assemblies (#560)` or `Update packages (#556)`. Keep commits focused and mention breaking changes explicitly. Pull requests should describe the change, explain user-visible behavior or API impact, link related issues, and include test results. Add screenshots only for documentation or visual site changes.
-
-> [!NOTE]
-> This repository is made to automatically convert 'NCalc' into a compatible Unity Package download.
->
->Basic documentation should be linked from the NCalc repository. I have zero affiliation with them, so please support them via the provided documentation in README.md.
-
-
-
