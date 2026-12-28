@@ -3,7 +3,7 @@ name: README Sync
 on:
   push:
     branches:
-      - main
+      - upm
 
 jobs:
   sync:
