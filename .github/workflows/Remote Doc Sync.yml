@@ -36,7 +36,7 @@ jobs:
           declare -A files=(
             ["README.md"]="https://raw.githubusercontent.com/ncalc/ncalc/refs/heads/master/README.md"
             ["CONTRIBUTING.md"]="https://raw.githubusercontent.com/ncalc/ncalc/refs/heads/master/CONTRIBUTING.md"
-            ["LICENSE.txt"]="https://raw.githubusercontent.com/ncalc/ncalc/refs/heads/master/LICENSE.txt"
+            ["LICENSE"]="https://raw.githubusercontent.com/ncalc/ncalc/refs/heads/master/LICENSE"
             ["SECURITY.md"]="https://raw.githubusercontent.com/ncalc/ncalc/refs/heads/master/SECURITY.md"
             ["CODE_OF_CONDUCT.md"]="https://raw.githubusercontent.com/ncalc/ncalc/refs/heads/master/CODE_OF_CONDUCT.md"
             ["AGENTS.md"]="https://raw.githubusercontent.com/ncalc/ncalc/refs/heads/master/AGENTS.md"
