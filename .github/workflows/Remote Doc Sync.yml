@@ -56,6 +56,7 @@ jobs:
 
       - name: Commit to upm
         run: |
+          cd main
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git checkout -b upm --track origin/upm
